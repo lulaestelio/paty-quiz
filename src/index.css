@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #070407;
+    color: #f5f2f5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS zoom on input focus while maintaining exact visual scale */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.quiz-obsidian-canvas {
+  background-color: #070407;
+}
+
+/* Gradient-border dark glass option buttons matching the user's mockup */
+.quiz-option-idle {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(44, 17, 32, 0.56) 0%,
+      rgba(17, 12, 16, 0.92) 55%,
+      rgba(14, 11, 14, 0.97) 100%
+    )
+    padding-box,
+    linear-gradient(
+      135deg,
+      rgba(236, 72, 153, 0.42) 0%,
+      rgba(168, 85, 130, 0.2) 45%,
+      rgba(255, 255, 255, 0.08) 100%
+    )
+    border-box;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    0 6px 20px -8px rgba(0, 0, 0, 0.65);
+}
+
+.quiz-option-idle:hover {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(62, 22, 44, 0.68) 0%,
+      rgba(22, 14, 20, 0.94) 58%,
+      rgba(17, 12, 17, 0.98) 100%
+    )
+    padding-box,
+    linear-gradient(
+      135deg,
+      rgba(244, 114, 182, 0.68) 0%,
+      rgba(236, 72, 153, 0.34) 55%,
+      rgba(255, 255, 255, 0.16) 100%
+    )
+    border-box;
+  box-shadow:
+    inset 0 1px 0 0 rgba(244, 114, 182, 0.12),
+    0 10px 26px -10px rgba(236, 72, 153, 0.22);
+}
+
+.quiz-option-selected {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(236, 72, 153, 0.24) 0%,
+      rgba(60, 18, 42, 0.72) 55%,
+      rgba(24, 11, 19, 0.94) 100%
+    )
+    padding-box,
+    linear-gradient(
+      135deg,
+      rgba(244, 114, 182, 0.95) 0%,
+      rgba(236, 72, 153, 0.65) 60%,
+      rgba(244, 114, 182, 0.4) 100%
+    )
+    border-box;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 10px 28px -10px rgba(236, 72, 153, 0.35);
+}
+
+.cta-burnt-yellow {
+  background: linear-gradient(135deg, #eab340 0%, #d4901e 52%, #b57311 100%);
+  box-shadow:
+    0 12px 28px -8px rgba(212, 144, 30, 0.42),
+    inset 0 1px 0 0 rgba(255, 243, 204, 0.55),
+    inset 0 -1px 0 0 rgba(102, 58, 4, 0.35);
+}
+
+.cta-burnt-yellow:hover {
+  background: linear-gradient(135deg, #f2be4e 0%, #df9b26 52%, #c27d14 100%);
+  box-shadow:
+    0 14px 32px -8px rgba(223, 155, 38, 0.52),
+    inset 0 1px 0 0 rgba(255, 247, 220, 0.65),
+    inset 0 -1px 0 0 rgba(102, 58, 4, 0.35);
+}
+
+.cta-burnt-yellow:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

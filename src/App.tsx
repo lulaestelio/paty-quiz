@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, Info } from 'lucide-react';
 import { CHOICE_STEPS, TOTAL_STEPS, type QuizOption } from './data/quizData';
@@ -32,6 +32,14 @@ export default function App() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
+  useEffect(() => {
+    if (step === 4) {
+      fetch('/api/health', { credentials: 'same-origin' }).catch(() => {
+        // Silent warm-up so backend is awake before user submits
+      });
+    }
+  }, [step]);
+
   function goToStep(nextStep: StepNumber, nextDirection: 1 | -1) {
     setDirection(nextDirection);
     setStep(nextStep);
@@ -60,32 +68,54 @@ export default function App() {
     }
   }
 
+  async function postQuizSubmission(): Promise<Response> {
+    return fetch('/api/quiz-submissions', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(answers),
+    });
+  }
+
   async function handleContactSubmit() {
     if (isSubmitting) return;
     setIsSubmitting(true);
     setSubmitError(null);
 
     try {
-      const response = await fetch('/api/quiz-submissions', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(answers),
-      });
+      let response = await postQuizSubmission();
+      let contentType = response.headers.get('content-type') ?? '';
+      let isJson = contentType.includes('application/json');
 
-      if (!response.ok) {
-        let message = 'Não foi possível enviar suas respostas. Tente novamente.';
-        try {
+      // Retry once if proxy/server returned a transient non-JSON gateway error while waking up
+      if (!response.ok && !isJson && response.status >= 502) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        response = await postQuizSubmission();
+        contentType = response.headers.get('content-type') ?? '';
+        isJson = contentType.includes('application/json');
+      }
+
+      if (!response.ok || !isJson) {
+        if (isJson) {
           const data = (await response.json()) as { error?: string };
           if (typeof data.error === 'string' && data.error.trim()) {
-            message = data.error;
+            setSubmitError(data.error);
+            return;
           }
-        } catch {
-          // Keep fallback message when response is not JSON
         }
-        setSubmitError(message);
+
+        if (response.redirected || contentType.includes('text/html')) {
+          setSubmitError(
+            'Sua sessão do preview expirou ou a página precisa ser recarregada. Atualize a página e tente novamente.'
+          );
+          return;
+        }
+
+        setSubmitError(
+          'Não foi possível enviar suas respostas. Tente novamente em instantes.'
+        );
         return;
       }
 

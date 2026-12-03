@@ -70,6 +70,10 @@ async function startServer() {
 
   app.use(express.json({ limit: '16kb' }));
 
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.status(200).json({ ok: true });
+  });
+
   app.post('/api/quiz-submissions', async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as QuizSubmissionPayload;
 

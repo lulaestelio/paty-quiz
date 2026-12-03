@@ -104,7 +104,15 @@ export const CHOICE_STEPS: Record<1 | 2 | 3, ChoiceStep> = {
 };
 
 export function formatBrazilianPhone(rawValue: string): string {
-  const digits = rawValue.replace(/\D/g, '').slice(0, 11);
+  let digits = rawValue.replace(/\D/g, '');
+
+  if (digits.length >= 12 && digits.startsWith('55')) {
+    digits = digits.slice(2);
+  } else if (digits.length >= 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+
+  digits = digits.slice(0, 11);
 
   if (digits.length === 0) return '';
   if (digits.length <= 2) return `(${digits}`;

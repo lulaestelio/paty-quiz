@@ -68,6 +68,7 @@ export default function App() {
     try {
       const response = await fetch('/api/quiz-submissions', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
         },

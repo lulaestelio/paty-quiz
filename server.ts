@@ -58,7 +58,7 @@ function sanitizeInstagramInput(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
   const cleaned = raw.trim().replace(/[\u0000-\u001F\u007F]/g, '');
   const withoutAt = cleaned.replace(/^@+/, '');
-  if (withoutAt.length < 2 || cleaned.length > 160) {
+  if (withoutAt.length < 2 || cleaned.length > 500) {
     return null;
   }
   return cleaned;
@@ -93,7 +93,7 @@ async function startServer() {
 
     const whatsappTrimmed = body.whatsapp.trim();
     const whatsappDigits = extractDigits(whatsappTrimmed);
-    if (whatsappDigits.length < 10 || whatsappDigits.length > 11) {
+    if (whatsappDigits.length < 10 || whatsappDigits.length > 15) {
       res.status(400).json({
         error: 'Informe um número de WhatsApp válido com DDD.',
       });
